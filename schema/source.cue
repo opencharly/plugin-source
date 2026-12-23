@@ -6,10 +6,10 @@ import "github.com/opencharly/spec/schema"
 // origin (D-SRC-1), and the `os` it provides (D-SRC-2).
 #Source: or([for _, a in #SourceAlt {a}])
 #SourceAlt: {
-	oci:       {oci!: #ImageRef, #SourceFields...}
-	disk:      {disk!: schema.#Download, #SourceFields...}
-	iso:       {iso!: #SourceIso, #SourceFields...}
-	bootstrap: {bootstrap!: #SourceBootstrap, #SourceFields...}
+	oci:       {oci!: #ImageRef, #SourceFields...}              // an image of a container registry
+	disk:      {disk!: schema.#Download, #SourceFields...}      // a disk image to download
+	iso:       {iso!: #SourceIso, #SourceFields...}             // an installer to download
+	bootstrap: {bootstrap!: #SourceBootstrap, #SourceFields...} // a root filesystem that a `builder` makes from nothing
 }
 
 // `os` is required where a box, `pod`, `vm` or `agent` starts from the source, which a rule checks (D-VAL-19).
@@ -18,7 +18,6 @@ import "github.com/opencharly/spec/schema"
 // #ImageRef — a repository with its registry, and a tag or a digest. No other field of a document holds one (D-SRC-3).
 #ImageRef: =~"^[a-z0-9.-]+(:[0-9]+)?/[a-z0-9._/-]+(:[A-Za-z0-9._-]+)?(@sha256:[0-9a-f]{64})?$"
 
-// `config` is the installer's own answer file, which only that installer can check (S10).
-#SourceIso: {schema.#Download..., config?: schema.#Opaque}
+#SourceIso: {schema.#Download..., config?: schema.#Opaque} // S10: the installer's own answer file
 
 #SourceBootstrap: {builder!: schema.#Ref @ref(builder), package?: schema.#PackageSet}

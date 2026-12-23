@@ -1,24 +1,15 @@
 # plugin-source
 
-The kind `source`: an external image or disk that charly did not build, and that something else starts from.
+The kind `source`: an external image or disk that a box, a deployment or a volume starts from.
 
 ## What it provides
 
-- `kind:source` — one node for one external image or disk. A box, a deployment (`pod`, `vm`, `agent`) or a
-  volume starts from it by naming it in `from:`.
+- `kind:source` — one node for one external image or disk, which charly did not build. A box, a deployment (`pod`,
+  `vm`, `agent`) or a volume starts from it by naming it in `from:`.
 
-A source has exactly one origin. Two origins, or none, are an error:
-
-| Origin | What it is | Written as |
-|---|---|---|
-| `oci` | an image of a container registry | the full image name with its registry |
-| `disk` | a disk image to download | `url`, and `sha256` to check it |
-| `iso` | an installer to download | `url`, `sha256`, and `config` for the installer's own answer file |
-| `bootstrap` | a root filesystem made from nothing | `builder`, the `builder` node that makes it, and `package` |
-
-`description` is required. `os` names the `os` node of the operating system inside, and it is required as soon
-as a box, a `pod`, a `vm` or an `agent` starts from the source. It may be left out only while nothing but
-volumes start from it.
+A source has exactly one of four origins: an image of a container registry, a disk to download, an installer to
+download, or a root filesystem that a `builder` node makes from nothing. Two origins, or none, are an error. Its `os`
+names the operating system it holds, and may be left out only while nothing but volumes start from it.
 
 It is an error when an `oci` source names the image that a box of the same repository is published as. Name the
 box itself in `from:` instead, because charly builds it from its recipe.
