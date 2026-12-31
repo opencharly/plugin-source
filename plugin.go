@@ -1,9 +1,9 @@
 // Package source serves the kind `source`: an external image or disk that a box or a deployment starts
-// from. `validate` holds a node to the nodes that start from it and to the boxes of the load (D-VAL-19,
-// D-VAL-22).
+// from. `validate` holds a node to the nodes that start from it and to the boxes of the load (D-SOURCE-3,
+// D-SOURCE-2).
 //
 // Core calls NewServer in its own process for the copy its binary carries, and cmd/serve starts the
-// same server as a process of its own (D-CORE-4, D-PROTO-3).
+// same server as a process of its own.
 package source
 
 import (
