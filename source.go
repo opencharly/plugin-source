@@ -36,10 +36,10 @@ func rules(_ context.Context, node spec.ValidateInput) ([]string, error) {
 			return nil, fmt.Errorf("the `from:` of the %s %s, which %s is compared with: %w", noun, at, node.Identity, err)
 		}
 		if !hasOS && other.Reference[from] == node.Identity {
-			broken = append(broken, fmt.Sprintf("the %s %s starts from the source %s, which names no `os` (D-VAL-19)", noun, at, node.Identity))
+			broken = append(broken, fmt.Sprintf("the %s %s starts from the source %s, which names no `os` (D-SOURCE-3)", noun, at, node.Identity))
 		}
 		if noun == "box" && image != "" && repository(image) == published(other) {
-			broken = append(broken, fmt.Sprintf("the source %s has the `oci` repository %s, which is where the box %s is published: start from the box instead (D-VAL-22)",
+			broken = append(broken, fmt.Sprintf("the source %s has the `oci` repository %s, which is where the box %s is published: start from the box instead (D-SOURCE-2)",
 				node.Identity, repository(image), at))
 		}
 	}
