@@ -91,7 +91,7 @@ func TestASourceIsNoPublishedBox(t *testing.T) {
 }
 
 // TestAnotherNodesFieldIsHeldToItsDefinition: a `from:` that is no name ends the call with an error that
-// names both nodes, and is never skipped (D-ROLE-8).
+// names both nodes, and is never skipped.
 func TestAnotherNodesFieldIsHeldToItsDefinition(t *testing.T) {
 	plugin := plugintest.Start(t, "./cmd/serve", nil)
 	for _, wrong := range []any{7, "Not A Name", []any{"base"}} {

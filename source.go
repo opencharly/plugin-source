@@ -12,11 +12,11 @@ import (
 )
 
 // starts names the kinds whose `from:` needs an operating system, with what a message calls such a node
-// (D-VAL-19). A `candy` with `from:` is a box.
+// (D-SOURCE-3). A `candy` with `from:` is a box.
 var starts = map[spec.Word]string{"candy": "box", "pod": "pod", "vm": "vm", "agent": "agent"}
 
-// rules checks a source against the other nodes of the load: D-VAL-19 for the nodes that start from it, and
-// D-VAL-22 for the boxes the load publishes.
+// rules checks a source against the other nodes of the load: D-SOURCE-3 for the nodes that start from it, and
+// D-SOURCE-2 for the boxes the load publishes.
 func rules(_ context.Context, node spec.ValidateInput) ([]string, error) {
 	_, hasOS := node.Body["os"]
 	image, _ := node.Body["oci"].(string)
@@ -56,7 +56,7 @@ func repository(image string) string {
 }
 
 // published is the repository a box's image is published to, empty where its document has no
-// `image_registry` (D-CANDY-10). It ends in the box's foreign name (D-NEST-4).
+// `image_registry`. It ends in the box's foreign name.
 func published(box spec.KindNode) string {
 	if box.Image_registry == "" {
 		return ""
