@@ -44,7 +44,7 @@ func TestASourceThatSomethingStartsFromNamesAnOS(t *testing.T) {
 		t.Fatalf("%v, %q, want one message for each of a, b, c and d", got, failed)
 	}
 	for i, start := range []string{"the box a ", "the pod b ", "the vm c ", "the agent d "} {
-		if m := got[i]; !strings.HasPrefix(m.Message, start) || !strings.Contains(m.Message, "ns.base") || !strings.Contains(m.Message, "D-VAL-19") || m.Path != "ns.base" {
+		if m := got[i]; !strings.HasPrefix(m.Message, start) || !strings.Contains(m.Message, "ns.base") || !strings.Contains(m.Message, "D-SOURCE-3") || m.Path != "ns.base" {
 			t.Errorf("message %d = %+v, want one about %q", i, m, start)
 		}
 	}
@@ -84,7 +84,7 @@ func TestASourceIsNoPublishedBox(t *testing.T) {
 		if failed != "" || len(got) > 1 || (len(got) == 1) != c.wrong {
 			t.Errorf("%s beside %+v: %v, %q", c.image, c.node, got, failed)
 		}
-		if len(got) == 1 && (!strings.Contains(got[0].Message, "lib.web") || !strings.Contains(got[0].Message, "ns.base") || !strings.Contains(got[0].Message, "D-VAL-22")) {
+		if len(got) == 1 && (!strings.Contains(got[0].Message, "lib.web") || !strings.Contains(got[0].Message, "ns.base") || !strings.Contains(got[0].Message, "D-SOURCE-2")) {
 			t.Errorf("message %q", got[0].Message)
 		}
 	}
